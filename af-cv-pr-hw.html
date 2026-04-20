@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attila Fekete – Principal Hardware Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --accent: #1a3a5c;
+    --accent-light: #2e5f8a;
+    --gold: #b8860b;
+    --rule: #c8b89a;
+    --muted: #7a6e60;
+    --tag-bg: #e8e0d0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.5;
+  }
+
+  .page-wrap { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+  /* ── HEADER ── */
+  .cv-header {
+    padding: 2.8rem 0 1.6rem;
+    border-bottom: 3px double var(--rule);
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 2rem; align-items: end;
+  }
+  .cv-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 300; letter-spacing: -0.02em; line-height: 1; color: var(--accent);
+  }
+  .cv-header h1 span { display: block; font-weight: 600; color: var(--ink); }
+  .cv-header .subtitle {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.5rem;
+  }
+  .contact-block {
+    text-align: right; font-family: 'DM Mono', monospace;
+    font-size: 0.74rem; line-height: 1.9; color: var(--muted);
+  }
+  .contact-block a { color: var(--accent-light); text-decoration: none; }
+
+  /* ── TARGETING BANNER ── */
+  .target-banner {
+    background: var(--accent); color: rgba(255,255,255,0.92);
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.1em; padding: 0.5rem 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.8rem;
+  }
+  .target-banner::before { content: '▸'; color: var(--gold); font-size: 0.8rem; flex-shrink: 0; }
+
+  /* ── TOOL MATCH STRIP ── */
+  .tool-strip {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    padding: 0.7rem 1rem; margin-bottom: 1.8rem;
+    border: 1px solid var(--rule); background: rgba(255,255,255,0.35);
+    align-items: center;
+  }
+  .tool-strip-label {
+    font-family: 'DM Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-right: 0.4rem; white-space: nowrap;
+  }
+  .tool-match {
+    font-family: 'DM Mono', monospace; font-size: 0.61rem;
+    padding: 0.15em 0.65em; border-radius: 2px; white-space: nowrap;
+  }
+  .tool-match.direct { background: var(--accent); color: #fff; }
+  .tool-match.strong { background: var(--gold); color: #fff; }
+  .tool-match.good { background: var(--tag-bg); color: var(--accent); }
+
+  /* ── SUMMARY ── */
+  .summary-box {
+    border-left: 3px solid var(--gold);
+    padding: 0.9rem 1.2rem; margin-bottom: 1.8rem;
+    background: rgba(255,255,255,0.4);
+    font-size: 0.88rem; line-height: 1.7; color: #2a2520;
+  }
+  .summary-box strong { color: var(--accent); }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 1.8rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.3rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;
+    font-weight: 600; color: var(--accent);
+    border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; margin-bottom: 1rem;
+  }
+
+  /* ── SKILLS CLUSTERS ── */
+  .skills-clusters {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem 1.5rem;
+  }
+  .skill-cluster-title {
+    font-family: 'DM Mono', monospace; font-size: 0.61rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.3rem;
+    border-bottom: 1px solid var(--tag-bg); padding-bottom: 0.15rem;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.22rem; }
+  .tag {
+    font-family: 'DM Mono', monospace; font-size: 0.59rem;
+    background: var(--tag-bg); color: var(--accent);
+    padding: 0.1em 0.45em; border-radius: 2px; letter-spacing: 0.03em;
+  }
+  .tag.hi { background: var(--accent); color: #fff; }
+  .tag.gold { background: var(--gold); color: #fff; }
+
+  /* ── EMPLOYMENT ── */
+  .employer-card {
+    border-left: 3px solid var(--rule);
+    padding: 0.85rem 0 0.85rem 1.4rem;
+    margin-bottom: 0.3rem; position: relative; transition: border-color 0.2s;
+  }
+  .employer-card:hover { border-color: var(--accent-light); }
+  .employer-card::before {
+    content: ''; position: absolute; left: -6px; top: 1.1rem;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--rule); transition: background 0.2s;
+  }
+  .employer-card:hover::before { background: var(--accent-light); }
+  .emp-meta {
+    display: flex; justify-content: space-between;
+    align-items: baseline; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.18rem;
+  }
+  .emp-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600; color: var(--accent);
+  }
+  .emp-period { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); }
+  .emp-title { font-size: 0.81rem; font-style: italic; color: var(--gold); margin-bottom: 0.4rem; }
+  .emp-body { font-size: 0.82rem; color: #3a3530; line-height: 1.58; }
+  .emp-body ul { padding-left: 1.1em; margin-top: 0.25rem; }
+  .emp-body li { margin-bottom: 0.18rem; }
+
+  /* ── PROJECT PILLS ── */
+  .proj-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem;
+  }
+  .proj-pill {
+    border: 1px solid var(--rule); padding: 0.65rem 0.85rem;
+    background: rgba(255,255,255,0.45); transition: box-shadow 0.2s;
+  }
+  .proj-pill:hover { box-shadow: 0 3px 16px rgba(26,58,92,0.09); }
+  .proj-pill-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.92rem; font-weight: 600; color: var(--accent); margin-bottom: 0.12rem;
+  }
+  .proj-pill-meta {
+    font-family: 'DM Mono', monospace; font-size: 0.6rem;
+    color: var(--gold); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 0.3rem;
+  }
+  .proj-pill-desc { font-size: 0.76rem; color: #4a4440; line-height: 1.48; }
+
+  /* ── TWO-COLUMN ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+
+  /* ── EDU COMPACT ── */
+  .edu-line {
+    display: flex; gap: 0.8rem; align-items: baseline;
+    padding: 0.38rem 0; border-bottom: 1px dashed var(--tag-bg); font-size: 0.81rem;
+  }
+  .edu-line:last-child { border-bottom: none; }
+  .edu-year { font-family: 'DM Mono', monospace; font-size: 0.66rem; color: var(--muted); white-space: nowrap; min-width: 75px; }
+  .edu-inst { font-family: 'Cormorant Garamond', serif; font-size: 0.96rem; font-weight: 600; color: var(--accent); }
+  .edu-detail { color: #3a3530; }
+
+  /* ── CERTS ── */
+  .cert-inline { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+  .cert-chip {
+    font-family: 'DM Mono', monospace; font-size: 0.59rem;
+    padding: 0.18em 0.6em; background: var(--tag-bg); color: var(--ink); border-radius: 2px;
+  }
+
+  /* ── FOOTER ── */
+  .footer-note {
+    font-family: 'DM Mono', monospace; font-size: 0.63rem;
+    color: var(--muted); text-align: center;
+    margin-top: 1.8rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+  }
+  .footer-note a { color: var(--accent-light); text-decoration: none; }
+
+  /* ── PRINT ── */
+  @media print {
+    body::before { display: none; }
+    body { font-size: 11px; background: #fff; }
+    :root { --paper: #fff; }
+    .page-wrap { padding: 0 1.2rem 1rem; }
+    .cv-header { padding: 1.2rem 0 1rem; }
+    .target-banner, .tool-match.direct, .tool-match.strong { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tag.hi, .tag.gold { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cert-chip[style] { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .proj-pill, .employer-card { break-inside: avoid; }
+    @page { margin: 1.2cm 1.6cm; size: A4; }
+  }
+
+  @media (max-width: 680px) {
+    .skills-clusters, .proj-row, .two-col { grid-template-columns: 1fr; }
+    .cv-header { grid-template-columns: 1fr; }
+    .contact-block { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <header class="cv-header">
+    <div>
+      <h1>Attila <span>Fekete</span></h1>
+      <p class="subtitle">Principal Hardware Engineer · Safety-Critical Systems · Analogue &amp; Digital Electronics</p>
+    </div>
+    <div class="contact-block">
+      <div>+44 7459 262 510</div>
+      <div><a href="mailto:attila.fekete.uk@gmail.com">attila.fekete.uk@gmail.com</a></div>
+      <div>EU Citizen · UK Settled Status (ILTR)</div>
+	  <a href="https://attila-fekete.github.io/cv/">Please find full CV and complete track record here</a>
+    </div>
+  </header>
+
+  <div class="target-banner">
+    Prepared for: Principal Hardware Engineer · Safety-Critical Avionics &amp; Defence Electronics · Rochester
+  </div>
+
+  <!-- TOOL MATCH STRIP -->
+  <div class="tool-strip">
+    <span class="tool-strip-label">JD tool matches:</span>
+    <span class="tool-match direct">Mentor Graphics – Certified (2017)</span>
+    <span class="tool-match direct">SIMetrix – in use &gt;50 months</span>
+    <span class="tool-match strong">MATLAB / Simulink – &gt;10 months</span>
+    <span class="tool-match strong">SPICE (TINA, PSPICE, MULTISIM)</span>
+    <span class="tool-match strong">Optoelectronics / Microdisplay systems design</span>
+    <span class="tool-match good">Signal Integrity – 10+ layer High-speed PCB design</span>
+    <span class="tool-match good">Requirements mgmt. – structured process &gt;50 months</span>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-box">
+    Principal-level hardware engineer with <strong>20+ years</strong> of analogue and digital electronics design across safety-critical, high-reliability and research-grade systems — including <strong>FIPS 140-2 Level 4 railway critical infrastructure</strong> (Siemens / Deutsche Bahn), <strong>ATEX IEC 60079-11 explosion-safe</strong> industrial instrumentation, and a real-time control system for the <strong>ITER international nuclear fusion reactor</strong>. Equally fluent across the complete hardware development lifecycle: requirements capture, preliminary and detailed design, analysis, prototyping, bring-up, validation, verification, and product certification. Directly certified in <strong>Mentor Graphics SCH Capture &amp; Layout</strong> (2017) — the Expedition Enterprise toolchain named in this role — with hands-on SIMetrix analogue simulation experience. Proven track record of <strong>coaching and developing junior engineers</strong>, creating internal technical guidelines, and providing technical leadership within multidisciplinary integrated teams. Available immediately; comfortable working fully on-site at Rochester.
+  </div>
+
+  <!-- CORE SKILLS -->
+  <section class="section">
+    <div class="section-label">Technical Profile</div>
+    <h2 class="section-title">Core Skills &amp; Technologies</h2>
+    <div class="skills-clusters">
+
+      <div class="skill-cluster">
+        <div class="skill-cluster-title">Analogue Electronics Design</div>
+        <div class="tag-row">
+          <span class="tag gold">SIMetrix (JD named tool)</span>
+          <span class="tag hi">SPICE – TINA, PSPICE, MULTISIM</span>
+          <span class="tag hi">Low-Noise Amplifier Design</span>
+          <span class="tag hi">Precision Analogue Front-Ends</span>
+          <span class="tag">Sensor Signal Conditioning</span>
+          <span class="tag">Transducer Drive Circuits</span>
+          <span class="tag">Current &amp; Voltage References</span>
+          <span class="tag">ATEX / Explosion-Safe Design</span>
+        </div>
+      </div>
+
+      <div class="skill-cluster">
+        <div class="skill-cluster-title">Digital, FPGA &amp; Embedded</div>
+        <div class="tag-row">
+          <span class="tag hi">FPGA – Verilog / VHDL (&gt;50 months)</span>
+          <span class="tag hi">Xilinx / Lattice / Microsemi / Altera</span>
+          <span class="tag hi">Heterogeneous SoC / MPSoC</span>
+          <span class="tag hi">Embedded C / C++</span>
+          <span class="tag">FPGA-Based Real-Time Control</span>
+          <span class="tag">FPGA Timing &amp; Verification</span>
+          <span class="tag">FreeRTOS / Embedded Linux</span>
+        </div>
+      </div>
+
+      <div class="skill-cluster">
+        <div class="skill-cluster-title">PCB &amp; Signal Integrity</div>
+        <div class="tag-row">
+          <span class="tag gold">Mentor Graphics – Certified (2017)</span>
+          <span class="tag hi">Altium Designer 6–25 (Excellent)</span>
+          <span class="tag hi">10+ Layer High-Speed PCB</span>
+          <span class="tag hi">Signal Integrity Analysis</span>
+          <span class="tag">EMC Design &amp; Suppression</span>
+          <span class="tag">Mixed-Signal PCB Layout</span>
+          <span class="tag">Power Integrity</span>
+        </div>
+      </div>
+
+      <div class="skill-cluster">
+        <div class="skill-cluster-title">Safety-Critical &amp; Standards</div>
+        <div class="tag-row">
+          <span class="tag hi">FIPS 140-2 Level 4 (Certified Design)</span>
+          <span class="tag hi">ATEX IEC 60079-11</span>
+          <span class="tag hi">FMEA (&gt;30 months)</span>
+          <span class="tag hi">IEC / UL / EN Safety Standards</span>
+          <span class="tag">Fail-Safe Architecture Design</span>
+          <span class="tag">Hardware Development Plan</span>
+          <span class="tag">Design Artefact Management</span>
+        </div>
+      </div>
+
+      <div class="skill-cluster">
+        <div class="skill-cluster-title">System &amp; Model-Based Design</div>
+        <div class="tag-row">
+          <span class="tag gold">MATLAB / Simulink (&gt;50 months)</span>
+          <span class="tag hi">SysML / Enterprise Architect</span>
+          <span class="tag hi">HIL (Hardware-in-the-Loop)</span>
+          <span class="tag hi">Labview Real-Time (CLA/CLD/CLAD)</span>
+          <span class="tag">Requirements Management</span>
+          <span class="tag">Feasibility Studies</span>
+          <span class="tag">FEA – Ansys / Comsol</span>
+        </div>
+      </div>
+
+      <div class="skill-cluster">
+        <div class="skill-cluster-title">Leadership &amp; Process</div>
+        <div class="tag-row">
+          <span class="tag hi">Technical Guidance &amp; Coaching</span>
+          <span class="tag hi">Junior Engineer Mentoring</span>
+          <span class="tag hi">Integrated Multidisciplinary Teams</span>
+          <span class="tag">Internal Technical Guidelines</span>
+          <span class="tag">Work Package Control</span>
+          <span class="tag">Cost &amp; Schedule Awareness</span>
+          <span class="tag">Concept → Certification Lifecycle</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EMPLOYMENT -->
+  <section class="section">
+    <div class="section-label">Career History</div>
+    <h2 class="section-title">Employment</h2>
+
+    <div class="employer-card">
+      <div class="emp-meta">
+        <div class="emp-company">Evopro Innovation Ltd. / Evopro Ltd. <span style="font-family:'DM Mono',monospace;font-size:0.66rem;color:var(--muted);font-weight:300">— R&amp;D, Fellow level, reporting to CEO · 2011–2015</span></div>
+        <div class="emp-period">4 years</div>
+      </div>
+      <div class="emp-title">Senior Hardware–Software Research Engineer (Fellow) — Safety-Critical &amp; High-Reliability Systems</div>
+      <div class="emp-body">
+        Led architecture and detailed hardware design for a series of high-complexity, safety-critical and high-reliability electronic systems — each demanding rigorous process discipline, structured requirements capture and full traceability through to validated, certified delivery. Provided direct technical coaching and mentoring to junior and mid-level engineers, created internal technical design guidelines, and served as final technical reviewer on high-value programmes.
+        <ul>
+          <li><strong>Cryptobox / IT Guard 100 — Railway Critical Infrastructure (Siemens / Deutsche Bahn)</strong>: led hardware and firmware design for a <strong>FIPS 140-2 Level 4</strong> cryptographic embedded system protecting safety-critical railway selector signals and passenger data simultaneously. Designed tamper-detect co-processor, secure bootloader, fail-safe fallback VPN architecture. Highest recognised standard for cryptographic hardware security — analogous to safety-integrity requirements in DO-254 environments. Full requirements capture, detailed design, analysis, and SIL/HIL validation.</li>
+          <li><strong>F4E – Fusion for Energy (ITER nuclear reactor)</strong>: led architecture of the plasma fast-controller system for the ITER international nuclear fusion reactor — hundreds of GFLOPS of computation, <strong>&lt;1 ms deterministic control loop</strong>, 18-bit / 2.5 MS/s across thousands of sensors and actuators. The most demanding real-time safety-critical control challenge in the international competition. Team achieved 2nd place, opening years of ITER contracts. Led international consortium including UK plasma research laboratories, Cosylab EU and NI USA.</li>
+          <li><strong>HPAM (Hobré Photo-Acoustic Measurement)</strong>: designed all analogue PCBs — laser driver (1.2 A, &lt;0.01% THD+N), 4.5 A TEC driver with FPGA PID, <strong>ATEX IEC 60079-11 explosion-safe barriers</strong>, and 114 dB noise-floor analogue capture stage (&lt;1.2 nV/√Hz). SIMetrix-verified throughout. All boards personally brought up and validated.</li>
+          <li><strong>NEUREC (Brain EEG Module)</strong>: designed 20×15×5 mm mixed-signal board with 256 precision analogue input channels, Lattice FPGA, and 600 Mbit/s wireless link for experimental neuroscience. Personal schematic capture, component selection and PCB layout.</li>
+          <li>Authored internal hardware design standards and technical process guidelines; mentored and coached embedded hardware engineers at junior and mid levels.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="employer-card">
+      <div class="emp-meta">
+        <div class="emp-company">Dyson Ltd. <span style="font-family:'DM Mono',monospace;font-size:0.66rem;color:var(--muted);font-weight:300">— Global Electronics / NPI / NPD · ~7,000 employees</span></div>
+        <div class="emp-period">2015 – 2020</div>
+      </div>
+      <div class="emp-title">Lead Electronics Engineer – Sensors</div>
+      <div class="emp-body">
+        Principal-level hardware engineer and inventor across four sensor technology programmes, each executed under rigorous product development plans with defined requirements, preliminary and detailed design phases, structured validation and verification, and full certification before start-of-production. Collaborated daily across mechanical, embedded software, FPGA, manufacturing and supply-chain teams within a highly integrated programme structure.
+        <ul>
+          <li>Led full hardware development lifecycle for <strong>Dyson V15 Detect</strong> (N248P) — sole inventor of a novel piezoelectric particle impact sensor. Architecture definition, schematic capture, mixed-signal PCB layout, analogue front-end design, prototype bring-up and debugging, cross-discipline integration, validation and production release. Now in millions of consumer devices globally.</li>
+          <li>Led sensor hardware for <strong>Dyson 360 Vis Nav robot</strong> (N277) — piezoelectric and time-of-flight sensor suite for intelligent floor mapping. 4.5-year programme, working across SLAM algorithm, embedded firmware and mechanical teams within an integrated multidisciplinary structure.</li>
+          <li>Co-invented wet-floor dielectric sensing for <strong>Dyson V15s Detect Submarine</strong> (N111). Further confidential programmes (N309, N369, N620D). Reviewed and guided work of junior and graduate engineers throughout.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="employer-card">
+      <div class="emp-meta">
+        <div class="emp-company">Holografika Ltd. <span style="font-family:'DM Mono',monospace;font-size:0.66rem;color:var(--muted);font-weight:300">— EU-funded R&amp;D · ~40 employees</span></div>
+        <div class="emp-period">2008 – 2011</div>
+      </div>
+      <div class="emp-title">Lead Hardware Engineer (from 2009) → Hardware Development Engineer</div>
+      <div class="emp-body">
+        Hardware team lead for EU research-funded systems requiring the most demanding signal integrity and high-speed PCB design work in the career history. Personally designed and brought up <strong>10+ layer high-speed multilayer PCBs</strong> carrying 138 Gbit/s aggregate data throughput across an 80-FPGA, 3.2 TFLOPS compute platform. Responsible for signal integrity analysis, impedance control, timing closure, and DDR/LVDS/optical interface design. Recruited and managed the hardware team; approved all hardware designs across the group.
+      </div>
+    </div>
+
+    <div class="employer-card">
+      <div class="emp-meta">
+        <div class="emp-company">Beryl <span style="font-family:'DM Mono',monospace;font-size:0.66rem;color:var(--muted);font-weight:300">— IoT micro-mobility, 100+ employees</span></div>
+        <div class="emp-period">2020 – present</div>
+      </div>
+      <div class="emp-title">Embedded Lead</div>
+      <div class="emp-body">
+        Hardware and firmware architecture lead for a safety-rated fleet of 12,000+ electric vehicles on public streets including London TfL Smartbikes. Led full product lifecycle — requirements capture, architecture, schematic, PCB, component selection, bring-up, EMC certification — for two product generations (BBE2 e-bike, BILS-U next-gen IoT platform). Delivered FMEA-led safety reviews for all behaviour-modifying firmware changes. Collaborated across embedded software, mechanical and supply-chain teams in an integrated programme structure; managed and technically guided firmware team members.
+      </div>
+    </div>
+
+    <div class="employer-card">
+      <div class="emp-meta">
+        <div class="emp-company">Tyco Electronics EC Hungary Ltd. <span style="font-family:'DM Mono',monospace;font-size:0.66rem;color:var(--muted);font-weight:300">— Vincotech / Mitsubishi Electric · ~80,000 employees</span></div>
+        <div class="emp-period">2004 – 2008</div>
+      </div>
+      <div class="emp-title">Lab Engineer – Development of Industrial Products / Technology Group</div>
+      <div class="emp-body">
+        Hardware design, laboratory characterisation and test system development at a world-leading power semiconductor manufacturer. Designed precision analogue test instruments, validated power semiconductor devices (up to 2 kV / 2,000 A), and developed industrial power modules from requirements through to certified product — compliant to IEC/UL/EN 60950 and IEC 61800-5-2.
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SELECTED PROJECT HIGHLIGHTS -->
+  <section class="section">
+    <div class="section-label">Safety-Critical &amp; High-Reliability Design Highlights</div>
+    <h2 class="section-title">Selected Projects</h2>
+    <div class="proj-row">
+
+      <div class="proj-pill">
+        <div class="proj-pill-name">IT Guard 100 – FIPS 140-2 Level 4</div>
+        <div class="proj-pill-meta">Evopro / Siemens–DB · 2011–2012</div>
+        <div class="proj-pill-desc">Cryptographic hardware for railway critical infrastructure. FIPS 140-2 Level 4 — the highest security hardware certification. Tamper-detect co-processor, secure bootloader, fail-safe VPN. Full requirements capture → SIL/HIL validation artefacts.</div>
+      </div>
+
+      <div class="proj-pill">
+        <div class="proj-pill-name">F4E ITER – Nuclear Plasma Control</div>
+        <div class="proj-pill-meta">Evopro / ITER · 2011</div>
+        <div class="proj-pill-desc">Plasma fast-controller for ITER nuclear fusion reactor. &lt;1 ms deterministic control loop, hundreds of GFLOPS, thousands of safety-critical sensor channels. Led international consortium. 2nd place in international competition.</div>
+      </div>
+
+      <div class="proj-pill">
+        <div class="proj-pill-name">HPAM – ATEX-Safe Analogue System</div>
+        <div class="proj-pill-meta">Evopro · 2014</div>
+        <div class="proj-pill-desc">IEC 60079-11 explosion-safe analogue design. Four custom PCBs: 114 dB noise-floor capture (&lt;1.2 nV/√Hz), laser driver (&lt;0.01% THD+N), 4.5 A TEC driver with FPGA PID. SIMetrix-verified. Xilinx Zynq SoC platform.</div>
+      </div>
+
+      <div class="proj-pill">
+        <div class="proj-pill-name">OSIRIS – High-Speed Signal Integrity</div>
+        <div class="proj-pill-meta">Holografika · 2008–2010</div>
+        <div class="proj-pill-desc">Lead PCB designer for 10+ layer boards in an 80-FPGA system (138 Gbit/s). DDR, LVDS, electro-optical design and multi-physics simulation (electronics->thermal/stress). Full signal integrity analysis, impedance control, timing closure across a complex heterogeneous board set.</div>
+      </div>
+
+      <div class="proj-pill">
+        <div class="proj-pill-name">NEUREC – Mixed-Signal EEG Module</div>
+        <div class="proj-pill-meta">Evopro · 2013–2014</div>
+        <div class="proj-pill-desc">256-channel precision analogue front-end on a 20×15×5 mm board. Ultra-low-noise design, Lattice FPGA, 600 Mbit/s wireless. System architecture designer — schematic, component selection, PCB layout.</div>
+      </div>
+
+      <div class="proj-pill">
+        <div class="proj-pill-name">Dyson V15 Detect – Full HW Lifecycle</div>
+        <div class="proj-pill-meta">Dyson · 2019</div>
+        <div class="proj-pill-desc">Sole inventor and hardware lead. Requirements → architecture → schematic → PCB → bring-up → validation → production certification. Integrated with mechanical, firmware and manufacturing teams. Ships in millions of products.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION + CERTS -->
+  <div class="two-col">
+
+    <section class="section">
+      <div class="section-label">Academic Background</div>
+      <h2 class="section-title">Education</h2>
+      <div class="edu-line">
+        <span class="edu-year">2004–2005</span>
+        <div><span class="edu-inst">University of Óbuda</span><br>
+        <span class="edu-detail">PG Certificate — Business &amp; Engineering Management</span></div>
+      </div>
+      <div class="edu-line">
+        <span class="edu-year">2000–2005</span>
+        <div><span class="edu-inst">University of Óbuda</span><br>
+        <span class="edu-detail">BEng Electronics Engineering, 2:1 (4.4/5)<br>
+        <em style="font-size:0.78rem">Thesis: FPGA-based characterisation of IGBT power semiconductor devices</em></span></div>
+      </div>
+      <div class="edu-line">
+        <span class="edu-year">1996–2000</span>
+        <div><span class="edu-inst">Donát Bánki Technical HS</span><br>
+        <span class="edu-detail">Electronics &amp; Electrotechnics</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Certifications &amp; CPD</div>
+      <h2 class="section-title">Certificates</h2>
+      <div class="cert-inline">
+        <span class="cert-chip" style="background:var(--accent);color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact">Mentor Graphics SCH Capture &amp; Layout (2017) ← JD tool</span>
+        <span class="cert-chip" style="background:var(--accent);color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact">Ansys Multiphysics FEA (2017)</span>
+        <span class="cert-chip" style="background:var(--gold);color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact">Labview CLA / CLD / CLAD — NI (2013)</span>
+        <span class="cert-chip">NI Labview FPGA &amp; Real-Time (2012)</span>
+        <span class="cert-chip">NI Sound &amp; Vibration Measurements (2013)</span>
+        <span class="cert-chip">EPICS Control System (Certificate)</span>
+        <span class="cert-chip">C++ &amp; OOP Training (2006)</span>
+        <span class="cert-chip">Project Management (2005)</span>
+        <span class="cert-chip">Time &amp; Resource Management (2007)</span>
+        <span class="cert-chip">EITCA/AI – Artificial Intelligence (2025, in progress)</span>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="footer-note">
+    Full CV with all 40 project entries available on request ·
+    <a href="mailto:attila.fekete.uk@gmail.com">attila.fekete.uk@gmail.com</a> · +44 7459 262 510
+  </div>
+
+</div>
+</body>
+</html>
